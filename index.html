@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Score Keeper</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css" />
+
+    <style>
+      .modal-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.75);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+      .modal-background.is-hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <div class="container">
+        <div class="columns">
+          <div class="column is-half is-offset-one-quarter">
+            <div class="card">
+              <div class="card-image">
+                <figure class="image is2by1">
+                  <img
+                    src="https://images.unsplash.com/photo-1646978567314-32cfd5a8854e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1255"
+                    alt="pingpong"
+                  />
+                </figure>
+              </div>
+              <header class="card-header">
+                <p class="card-header-title">Pingpong Score Keeper</p>
+              </header>
+              <div class="card-content">
+                <div class="content">
+                  <h2 class="subtitle is-4">
+                    Match Score: <span id="p1MatchScore">0</span> to <span id="p2MatchScore">0</span>
+                  </h2>
+                  <h1 class="title is-1"><span id="p1Display">0</span> to <span id="p2Display">0</span></h1>
+                  <p class="subtitle">Use the buttons below to keep score</p>
+
+                  <label for="bestOf" class="label is-large is-inline">Best Of</label>
+                  <div class="select is-rounded">
+                    <select name="" id="bestOf">
+                      <option value="3">3</option>
+                      <option value="5">5</option>
+                    </select>
+                  </div>
+
+                  <label for="playto" class="label is-large is-inline">Playing To</label>
+                  <div class="select is-rounded">
+                    <select name="" id="playto">
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10">10</option>
+                      <option value="11">11</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <footer class="card-footer">
+                <button class="is-primary button card-footer-item" id="p1Button">+1 Player 1</button>
+                <button class="is-info button card-footer-item" id="p2Button">+1 Player 2</button>
+                <button class="is-danger button card-footer-item" id="reset">Reset</button>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-background is-hidden" id="winnerOverlay">
+        <div class="modal-content box has-text-centered">
+          <h1 class="title" id="winnerMessage">Player 1 Wins!</h1>
+          <button class="button is-warning" id="resetOverlayButton">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  </body>
+</html>
